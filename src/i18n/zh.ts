@@ -1,6 +1,7 @@
 export const zh = {
   uploadDetailedError: '上传失败：{message}',
   chatModelSelect: '选择聊天模型',
+  chatModelSelectCurrent: '选择聊天模型（当前：{model}）',
   chatModelConfigure: '先配置聊天模型',
   chatModelManage: '管理聊天模型',
   chatModelSearch: '搜索个人模型或分组',

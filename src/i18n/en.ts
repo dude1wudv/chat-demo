@@ -2,6 +2,7 @@ import type { zh } from './zh.js'
 
 export const en = {
   chatModelSelect: 'Select chat model',
+  chatModelSelectCurrent: 'Select chat model (current: {model})',
   chatModelConfigure: 'Configure chat models first',
   chatModelManage: 'Manage chat models',
   chatModelSearch: 'Search your models or groups',

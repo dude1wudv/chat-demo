@@ -63,10 +63,10 @@
 .caveat {
   width: 100%;
   padding: 6px 0;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: 12px;
+  line-height: 18px;
   text-align: center;
-  color: var(--dsw-alias-label-tertiary);
+  color: var(--dsw-alias-label-secondary);
   user-select: none;
 }
 
