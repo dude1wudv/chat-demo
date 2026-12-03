@@ -20,6 +20,7 @@ export const ModelPicker = ({ sessionId, disabled, hasFiles }: { sessionId: stri
   const inputRef = useRef<HTMLInputElement>(null)
   const panelId = useId()
   const selected = presets.find((preset) => preset.id === selectedId)
+  const selectedModel = selected?.display_name || selected?.model
   const filtered = presets.filter((preset) => `${preset.display_name} ${preset.model} ${preset.group.name} ${preset.group_id}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
   const { anchorRef, floatingRef, position } = useAnchoredPosition<HTMLButtonElement, HTMLDivElement>(open && !disabled, { side: 'top', align: 'end', offset: 8, maxHeight: 420, minSpace: 180, measureKey: `${query}:${presets.length}:${refreshError}:${pricingExpanded}` })
   const close = () => {
@@ -51,11 +52,11 @@ export const ModelPicker = ({ sessionId, disabled, hasFiles }: { sessionId: stri
     options[next]?.scrollIntoView({ block: 'nearest' })
   }
   return <>
-    <button ref={anchorRef} type="button" className={styles.trigger} aria-label={t('chatModelSelect')} aria-haspopup="dialog" aria-expanded={open && !disabled} aria-controls={open ? panelId : undefined} disabled={disabled}
+    <button ref={anchorRef} type="button" className={styles.trigger} aria-label={selectedModel ? t('chatModelSelectCurrent', { model: selectedModel }) : t('chatModelSelect')} aria-haspopup="dialog" aria-expanded={open && !disabled} aria-controls={open ? panelId : undefined} disabled={disabled}
       title={selected ? `${selected.display_name || selected.model} · ${selected.group.name} · #${selected.group_id}${selected.available ? '' : ` · ${selected.unavailable_reason || t('chatModelUnavailable')}`}` : t('chatModelRequired')}
       onClick={() => { setQuery(''); setPricingExpanded(false); setOpen(value => !value) }}>
       {selected && !selected.available ? <span className={styles.warningDot} aria-hidden="true" /> : null}
-      <span>{selected?.display_name || selected?.model || t('chatModelSelect')}</span><IconChevronDownOutline14 />
+      <span className={styles.triggerLabel}>{selectedModel || t('chatModelSelect')}</span><IconChevronDownOutline14 />
     </button>
     {open && !disabled ? createPortal(<div ref={floatingRef} id={panelId} className={styles.menu} style={position ?? { visibility: 'hidden' }} role="dialog" aria-label={t('chatModelSelect')} onKeyDown={moveFocus}
       onBlurCapture={(event) => { if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== anchorRef.current) setOpen(false) }}>

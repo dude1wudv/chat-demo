@@ -1,5 +1,6 @@
 declare const styles: {
   readonly trigger: string
+  readonly triggerLabel: string
   readonly warningDot: string
   readonly menu: string
   readonly search: string
